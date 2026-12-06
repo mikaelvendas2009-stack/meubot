@@ -2,7 +2,7 @@ import yt_dlp
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
 
-TOKEN = "COLOCA_SEU_TOKEN_AQUI"
+TOKEN = "9220794740:AAHtYy5-K7pvHQloz0r09xm0ELWI9Th_B04"
 
 MENSAGEM_START = """MAGNATA MUSIC 🎩
 
