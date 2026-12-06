@@ -1,8 +1,9 @@
+import os
 import yt_dlp
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
 
-TOKEN = "9220794740:AAHtYy5-K7pvHQloz0r09xm0ELWI9Th_B04"
+TOKEN = "9220794740:AAHtYy5-K7pvHQloz0r09xm0ELWI9Th_B04”
 
 MENSAGEM_START = """MAGNATA MUSIC 🎩
 
@@ -48,10 +49,32 @@ async def clicou(update: Update, context: ContextTypes.DEFAULT_TYPE):
     video_id = query.data.split(":", 1)[1]
     url = context.user_data.get(f"musica:{video_id}", "")
 
-    # Aqui o bot manda SÓ a música escolhida, sem texto e sem botão
-    # Coloca aqui seu arquivo de áudio liberado / com direito de uso
-    # Exemplo: await query.message.reply_audio(audio=open("musica.mp3", "rb"))
-    await query.message.reply_text(f"🎵 {url}")
+    await query.message.reply_text("📥 Baixando a música, chefe...")
+
+    ydl_opts = {
+        'format': 'bestaudio/best',
+        'postprocessors': [{
+            'key': 'FFmpegExtractAudio',
+            'preferredcodec': 'mp3',
+            'preferredquality': '192',
+        }],
+        'outtmpl': 'musica_temp.%(ext)s',
+        'quiet': True
+    }
+
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            ydl.download([url])
+        
+        arquivo_mp3 = "musica_temp.mp3"
+        if os.path.exists(arquivo_mp3):
+            with open(arquivo_mp3, "rb") as audio:
+                await query.message.reply_audio(audio=audio)
+            os.remove(arquivo_mp3)
+        else:
+            await query.message.reply_text("❌ Erro ao processar o arquivo de áudio.")
+    except Exception as e:
+        await query.message.reply_text(f"❌ Ocorreu um erro: {e}")
 
 def main():
     app = Application.builder().token(TOKEN).build()
