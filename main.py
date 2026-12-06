@@ -12,7 +12,7 @@ def run_web():
     app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 10000)))
 threading.Thread(target=run_web, daemon=True).start()
 
-TOKEN = "9220794740:AAEPHmJtZ8IKXwzeyNjU2DsMdWeqKnruE"
+TOKEN =  "9220794740:AAHtYy5-K7pvHQloz0r09xm0ELWI9Th_B04"
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Ola! Me manda /buscar nome da musica que eu baixo e te mando o MP3")
